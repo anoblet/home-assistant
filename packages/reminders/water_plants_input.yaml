@@ -8,10 +8,6 @@ reminders_water_plants_input:
       name: Water Plants Reminder End
       has_date: false
       has_time: true
-    water_plants_last_dismissed:
-      name: Water Plants Reminder Last Dismissed
-      has_date: true
-      has_time: true
     water_plants_last_confirmed:
       name: Plants Last Watered
       has_date: true
