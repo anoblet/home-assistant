@@ -2,17 +2,25 @@ reminders_water_plants:
   automation:
     - id: water_plants_daily_reminder
       alias: Water Plants Daily Reminder
-      description: Remind daily when due until watering the plants is confirmed.
+      description: Remind hourly during the configured window until confirmed or dismissed.
       trigger:
-        - platform: time
-          at: input_datetime.water_plants_reminder_time
+        - platform: time_pattern
+          minutes: '0'
       condition:
         - condition: template
           value_template: >-
+            {% set start = states('input_datetime.water_plants_reminder_time') %}
+            {% set end = states('input_datetime.water_plants_reminder_end_time') %}
+            {% set current = now().strftime('%H:%M') %}
             {% set last = as_datetime(states('input_datetime.water_plants_last_confirmed'), none) %}
             {% set interval = states('input_number.water_plants_interval_days') | int(0) %}
-            {{ last is not none and interval > 0 and
-               (now().date() - last.date()).days >= interval }}
+            {% set dismissed = as_datetime(states('input_datetime.water_plants_last_dismissed'), none) %}
+            {% set baseline = [last, dismissed] | reject('none') | max %}
+            {{ has_value('input_datetime.water_plants_reminder_time') and
+               has_value('input_datetime.water_plants_reminder_end_time') and
+               start < end and start[:5] <= current <= end[:5] and
+               last is not none and interval > 0 and
+               (now().date() - baseline.date()).days >= interval }}
       action:
         - action: notify.mobile_app_pixel_6_pro
           data:
@@ -41,3 +49,16 @@ reminders_water_plants:
             message: clear_notification
             data:
               tag: water-plants-reminder
+    - id: water_plants_notification_dismissed
+      alias: Water Plants Notification Dismissed
+      trigger:
+        - platform: event
+          event_type: mobile_app_notification_cleared
+          event_data:
+            action_1_key: WATER_PLANTS_DONE
+      action:
+        - action: input_datetime.set_datetime
+          target:
+            entity_id: input_datetime.water_plants_last_dismissed
+          data:
+            datetime: '{{ now().strftime("%Y-%m-%d %H:%M:%S") }}'

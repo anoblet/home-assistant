@@ -24,5 +24,7 @@ sections:
       - type: entities
         entities:
           - entity: input_datetime.water_plants_reminder_time
+          - entity: input_datetime.water_plants_reminder_end_time
           - entity: input_number.water_plants_interval_days
           - entity: input_datetime.water_plants_last_confirmed
+          - entity: input_datetime.water_plants_last_dismissed

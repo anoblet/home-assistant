@@ -1,8 +1,16 @@
 reminders_water_plants_input:
   input_datetime:
     water_plants_reminder_time:
-      name: Water Plants Reminder Time
+      name: Water Plants Reminder Start
       has_date: false
+      has_time: true
+    water_plants_reminder_end_time:
+      name: Water Plants Reminder End
+      has_date: false
+      has_time: true
+    water_plants_last_dismissed:
+      name: Water Plants Reminder Last Dismissed
+      has_date: true
       has_time: true
     water_plants_last_confirmed:
       name: Plants Last Watered
