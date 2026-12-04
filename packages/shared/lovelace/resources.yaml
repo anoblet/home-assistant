@@ -1,6 +1,9 @@
 shared_lovelace_resources:
   lovelace:
+    resource_mode: yaml
     resources:
+      - type: module
+        url: /bambu_lab/ha-bambulab-cards.js?v=0.8.5
       - type: module
         url: /local/community/apexcharts-card/apexcharts-card.js?v=1.9.0
       - type: module
@@ -11,8 +14,6 @@ shared_lovelace_resources:
         url: /local/community/hass-swipe-navigation/swipe-navigation.js?v=1.0.0
       - type: module
         url: /local/community/lovelace-auto-entities/auto-entities.js
-      - type: module
-        url: /local/community/lovelace-mushroom/mushroom.js
       - type: module
         url: /local/community/lovelace-plotly-graph-card/plotly-graph-card.js
       - type: module
