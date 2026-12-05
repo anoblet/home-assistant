@@ -1,0 +1,28 @@
+bedroom_script_morning:
+  google_assistant:
+    entity_config:
+      script.bedroom_morning:
+        expose: true
+  script:
+    bedroom_morning:
+      alias: Bedroom - Morning
+      sequence:
+        - if:
+            - condition: state
+              entity_id: sensor.season
+              state: summer
+          then:
+            - action: input_boolean.turn_on
+              target:
+                entity_id: input_boolean.bedroom_blinds_automatic
+          else:
+            - action: cover.open_cover
+              target:
+                entity_id: cover.bedroom_blinds
+        - action: light.turn_on
+          target:
+            entity_id: light.bedroom_light_group
+        - action: adaptive_lighting.set_manual_control
+          data:
+            entity_id: switch.adaptive_lighting_bedroom
+            manual_control: false
