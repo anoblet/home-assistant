@@ -1,8 +1,15 @@
 bedroom_script_bedtime:
+  google_assistant:
+    entity_config:
+      script.bedroom_bedtime:
+        expose: true
   script:
     bedroom_bedtime:
       alias: Bedroom - Bedtime
       sequence:
+        - action: cover.close_cover
+          target:
+            entity_id: cover.bedroom_blinds
         - data:
             brightness_pct: 1
             color_temp_kelvin: 2000
@@ -15,8 +22,8 @@ bedroom_script_bedtime:
             transition: 5
           target:
             entity_id: light.bedroom_ceiling
-        # - service: light.turn_off
-        #   data:
-        #     transition: 300
-        #   target:
-        #     entity_id: light.bedroom_light_group_zigbee
+        - service: light.turn_off
+          data:
+            transition: 300
+          target:
+            entity_id: light.bedroom_light_group_zigbee
