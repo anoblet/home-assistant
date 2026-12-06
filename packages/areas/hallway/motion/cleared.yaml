@@ -1,25 +1,19 @@
 hallway_motion_cleared:
   automation:
     action:
-      - data_template:
-          transition: "{{ states('input_number.hallway_light_transition_off') | int(0) }}"
-        service: light.turn_off
-        target:
-          entity_id: light.hallway_light_group_zigbee
-      - service: input_boolean.turn_off
-        target:
-          entity_id: input_boolean.hallway_light_manual
+      data_template:
+        transition: "{{ states('input_number.hallway_light_transition_off') | int(0) }}"
+      service: light.turn_off
+      target:
+        entity_id: light.hallway_light_group_zigbee
     alias: Hallway - Motion - Cleared
     condition:
       - condition: state
+        entity_id: input_boolean.hallway_light_manual
+        state: 'off'
+      - condition: state
         entity_id: input_boolean.hallway_motion
         state: 'on'
-      # A manual override only blocks the turn-off while someone is still detected;
-      # an empty hallway always wins so the lights cannot be latched on.
-      - condition: template
-        value_template: >-
-          {{ is_state('input_boolean.hallway_light_manual', 'off') or
-             is_state('binary_sensor.hallway_motion_occupancy_group', 'off') }}
     id: hallway_motion_cleared
     trigger:
       - entity_id: binary_sensor.hallway_motion_occupancy_group
