@@ -2,7 +2,7 @@ integrations_living_room_tv_backlight:
   shell_command:
     living_room_tv_backlight_set: >-
       python3 /config/bin/hisense_backlight.py
-      {{ states('input_text.living_room_tv_backlight_host') | to_json }}
+      {{ states('input_text.living_room_tv_backlight_host') | regex_replace('\s+', '') }}
       {{ level | int(-1) }}
   script:
     living_room_tv_backlight_set:

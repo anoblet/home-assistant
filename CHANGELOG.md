@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Fixed the Hisense TV backlight shell command. It passed the host helper through `to_json`, which produced a double-quoted value that `shell_command` strips, so the TV hostname became `192.168.1.223` unquoted and `socket.create_connection` treated it as a DNS name and failed with "Name does not resolve" on every sunset/sunrise run. The host is now normalized with `regex_replace('\s+', '')` and passed bare.
 - Removed `input_boolean.my_tasks_reminder` from `packages/reminders/input.yaml` and the Reminders dashboard; the My Tasks reminder is now gated only by `schedule.day` plus the automation entity's own enable/disable. The helper entity is left in the live registry but unused, and the automation is currently disabled by Andrew's request.
 - Fixed the My Tasks reminder, which never notified. Its templated `variables` used doubled single quotes and a two-step template chain, so the message variable rendered an error and the run aborted before any notification; the templates are now block-style with the namespace built in its own step.
 - Renamed the hourly random-task notification title to just "Task".
