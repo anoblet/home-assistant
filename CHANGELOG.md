@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Added an hourly random-task nudge in `packages/reminders/random_tasks.yaml`. Every hour from 08:00 through 20:00 it picks one random pending item from `todo.my_tasks` (Google Tasks) and sends it to the phone with Completed and Snooze buttons; both dismiss the alert without altering the task.
 - Fixed hallway lights never turning off when the hallway empties. Both `input_boolean.hallway_motion` and `input_boolean.hallway_light_manual` had been stuck `on` since startup, so the motion-cleared automation skipped its turn-off action. They now default to on/off respectively (the manual flag resets by design on any non-user light change), and the live values were corrected.
 - Added monthly air purifier filter cleaning reminders in `packages/reminders/purifier_filters.yaml`, with helper-backed settings in `purifier_filters_input.yaml` surfaced in Configuration → Reminders. The daily phone notification repeats each day at the configured time while cleaning is overdue and offers "Completed" and "Snooze": Completed records the completion timestamp and clears the tag, while Snooze only clears the notification so it returns the next day.
 - Gave the other reminder notifications the same Completed and Snooze actions: open windows, plant watering, brush teeth (both morning and evening), and My Tasks. Completed records the completion where a helper backs it (windows, plants); Snooze only dismisses today's alert. My Tasks keeps its items pending either way, and all reminders now share a stable notification tag so repeat sends replace the prior alert.

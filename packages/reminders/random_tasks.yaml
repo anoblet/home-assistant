@@ -1,0 +1,63 @@
+reminders_random_tasks:
+  automation:
+    # Picks one pending task from the Google Tasks list and nudges it every hour
+    - alias: Random Task Hourly Reminder
+      id: random_task_hourly_reminder
+      description: Every hour from 08:00 to 20:00, remind about one random pending task from the My Tasks list; Completed or Snooze dismisses the alert.
+      trigger:
+        - platform: time_pattern
+          hours: '*'
+          minutes: '0'
+      condition:
+        - condition: template
+          value_template: '{{ 8 <= now().hour < 20 }}'
+      variables:
+        todo_entity: 'todo.my_tasks'
+        notification_tag: 'random-task-reminder'
+        todo_url: 'https://31w3e.andrewnoblet.com/todo?entity_id=todo.my_tasks'
+      action:
+        - condition: template
+          value_template: "{{ states(todo_entity) not in ['unknown', 'unavailable'] }}"
+        - service: todo.get_items
+          data:
+            entity_id: '{{ todo_entity }}'
+            status:
+              - 'needs_action'
+          response_variable: pending_list
+        - variables:
+            pending_items: "{{ pending_list.get(todo_entity, {}).get('items', []) }}"
+            chosen_item: '{{ pending_items | random if pending_items else none }}'
+        - choose:
+            - conditions:
+                - condition: template
+                  value_template: '{{ chosen_item is not none }}'
+              sequence:
+                - data:
+                    title: Task of the hour
+                    message: '{{ chosen_item.summary }}'
+                    data:
+                      tag: '{{ notification_tag }}'
+                      actions:
+                        - action: RANDOM_TASK_DONE
+                          title: Completed
+                        - action: RANDOM_TASK_SNOOZE
+                          title: Snooze
+                  action: notify.mobile_app_pixel_6_pro
+    - id: random_task_notification_action
+      alias: Random Task Notification Action
+      description: Clear the hourly random task reminder after Completed or Snooze.
+      trigger:
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: RANDOM_TASK_DONE
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: RANDOM_TASK_SNOOZE
+      action:
+        - action: notify.mobile_app_pixel_6_pro
+          data:
+            message: clear_notification
+            data:
+              tag: random-task-reminder
