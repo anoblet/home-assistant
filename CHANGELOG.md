@@ -3,6 +3,7 @@
 ## 2026-12-06
 
 - Added monthly air purifier filter cleaning reminders in `packages/reminders/purifier_filters.yaml`, with helper-backed settings in `purifier_filters_input.yaml` surfaced in Configuration → Reminders. The daily phone notification repeats each day at the configured time while cleaning is overdue and offers "Completed" and "Snooze": Completed records the completion timestamp and clears the tag, while Snooze only clears the notification so it returns the next day.
+- Gave the other reminder notifications the same Completed and Snooze actions: open windows, plant watering, brush teeth (both morning and evening), and My Tasks. Completed records the completion where a helper backs it (windows, plants); Snooze only dismisses today's alert. My Tasks keeps its items pending either way, and all reminders now share a stable notification tag so repeat sends replace the prior alert.
 
 ## 2026-11-24
 

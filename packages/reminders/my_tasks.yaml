@@ -68,3 +68,29 @@ reminders_my_tasks:
                               tag: '{{ notification_tag }}'
                               url: '{{ todo_url }}'
                               clickAction: '{{ todo_url }}'
+                              actions:
+                                - action: MY_TASKS_DONE
+                                  title: Completed
+                                - action: MY_TASKS_SNOOZE
+                                  title: Snooze
+    - id: my_tasks_notification_action
+      alias: My Tasks Notification Action
+      description: Clear the My Tasks reminder after Completed or Snooze; pending items stay in the list until they are checked off.
+      trigger:
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: MY_TASKS_DONE
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: MY_TASKS_SNOOZE
+      action:
+        - action: notify.mobile_app_pixel_6_pro
+          data:
+            message: clear_notification
+            data:
+              tag: my-tasks-reminder
+        - action: persistent_notification.dismiss
+          data:
+            notification_id: my-tasks-reminder

@@ -22,7 +22,9 @@ reminders_open_windows:
               tag: open-windows-reminder
               actions:
                 - action: OPEN_WINDOWS_DONE
-                  title: Windows opened
+                  title: Completed
+                - action: OPEN_WINDOWS_SNOOZE
+                  title: Snooze
     - id: open_windows_notification_confirmation
       alias: Open Windows Notification Confirmation
       trigger:
@@ -36,6 +38,20 @@ reminders_open_windows:
             entity_id: input_datetime.open_windows_last_confirmed
           data:
             datetime: '{{ now().strftime("%Y-%m-%d %H:%M:%S") }}'
+        - action: notify.mobile_app_pixel_6_pro
+          data:
+            message: clear_notification
+            data:
+              tag: open-windows-reminder
+    - id: open_windows_notification_snooze
+      alias: Open Windows Notification Snooze
+      description: Skip the rest of today's open-windows reminder without recording completion.
+      trigger:
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: OPEN_WINDOWS_SNOOZE
+      action:
         - action: notify.mobile_app_pixel_6_pro
           data:
             message: clear_notification

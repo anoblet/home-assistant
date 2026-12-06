@@ -28,7 +28,9 @@ reminders_water_plants:
               tag: water-plants-reminder
               actions:
                 - action: WATER_PLANTS_DONE
-                  title: Plants watered
+                  title: Completed
+                - action: WATER_PLANTS_SNOOZE
+                  title: Snooze
     - id: water_plants_notification_action
       alias: Water Plants Notification Action
       trigger:
@@ -42,6 +44,20 @@ reminders_water_plants:
             entity_id: input_datetime.water_plants_last_confirmed
           data:
             datetime: '{{ now().strftime("%Y-%m-%d %H:%M:%S") }}'
+        - action: notify.mobile_app_pixel_6_pro
+          data:
+            message: clear_notification
+            data:
+              tag: water-plants-reminder
+    - id: water_plants_notification_snooze
+      alias: Water Plants Notification Snooze
+      description: Skip the rest of today's plant-watering reminders without recording a watering.
+      trigger:
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: WATER_PLANTS_SNOOZE
+      action:
         - action: notify.mobile_app_pixel_6_pro
           data:
             message: clear_notification

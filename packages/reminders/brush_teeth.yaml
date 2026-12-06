@@ -23,9 +23,12 @@ reminders_brush_teeth:
             title: 'Morning Routine'
             message: "Don't forget to brush your teeth!"
             data:
+              tag: 'brush-teeth-reminder'
               actions:
-                - action: 'MARK_COMPLETE'
-                  title: 'Mark as Complete'
+                - action: 'BRUSH_TEETH_DONE'
+                  title: 'Completed'
+                - action: 'BRUSH_TEETH_SNOOZE'
+                  title: 'Snooze'
 
     - id: evening_brush_teeth_reminder
       alias: Evening Brush Teeth Reminder
@@ -49,6 +52,33 @@ reminders_brush_teeth:
             title: 'Evening Routine'
             message: "Don't forget to brush your teeth!"
             data:
+              tag: 'brush-teeth-reminder'
               actions:
-                - action: 'MARK_COMPLETE'
-                  title: 'Mark as Complete'
+                - action: 'BRUSH_TEETH_DONE'
+                  title: 'Completed'
+                - action: 'BRUSH_TEETH_SNOOZE'
+                  title: 'Snooze'
+    - id: brush_teeth_notification_action
+      alias: Brush Teeth Notification Action
+      description: Clear the brush teeth reminder after Completed or Snooze.
+      trigger:
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: BRUSH_TEETH_DONE
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: BRUSH_TEETH_SNOOZE
+      action:
+        - action: persistent_notification.dismiss
+          data:
+            notification_id: morning_brush_teeth_reminder
+        - action: persistent_notification.dismiss
+          data:
+            notification_id: evening_brush_teeth_reminder
+        - action: notify.mobile_app_pixel_6_pro
+          data:
+            message: clear_notification
+            data:
+              tag: brush-teeth-reminder
