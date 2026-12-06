@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06
+
+- Added monthly air purifier filter cleaning reminders in `packages/reminders/purifier_filters.yaml`, with helper-backed settings in `purifier_filters_input.yaml` surfaced in Configuration → Reminders. The daily phone notification repeats each day at the configured time while cleaning is overdue and stops once "Filters cleaned" is confirmed; confirming records the completion timestamp and clears the tagged notification.
+
 ## 2026-11-24
 
 - Added the bedroom blinds vacancy automation in `packages/areas/bedroom/blinds/vacancy.yaml`. It opens the blinds after 15 uninterrupted minutes without bedroom presence in autumn, winter, and spring.

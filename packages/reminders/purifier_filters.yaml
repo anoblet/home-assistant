@@ -1,0 +1,43 @@
+reminders_purifier_filters:
+  automation:
+    - id: purifier_filters_daily_reminder
+      alias: Air Purifier Filters Daily Reminder
+      description: Remind daily when due until cleaning the air purifier filters is confirmed.
+      trigger:
+        - platform: time
+          at: input_datetime.purifier_filters_reminder_time
+      condition:
+        - condition: template
+          value_template: >-
+            {% set last = as_datetime(states('input_datetime.purifier_filters_last_confirmed'), none) %}
+            {% set interval = states('input_number.purifier_filters_interval_days') | int(0) %}
+            {{ last is not none and interval > 0 and
+               (now().date() - last.date()).days >= interval }}
+      action:
+        - action: notify.mobile_app_pixel_6_pro
+          data:
+            title: Clean the air purifier filters
+            message: Clean the air purifier filters, then confirm below.
+            data:
+              tag: purifier-filters-reminder
+              actions:
+                - action: PURIFIER_FILTERS_DONE
+                  title: Filters cleaned
+    - id: purifier_filters_notification_confirmation
+      alias: Air Purifier Filters Notification Confirmation
+      trigger:
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: PURIFIER_FILTERS_DONE
+      action:
+        - action: input_datetime.set_datetime
+          target:
+            entity_id: input_datetime.purifier_filters_last_confirmed
+          data:
+            datetime: '{{ now().strftime("%Y-%m-%d %H:%M:%S") }}'
+        - action: notify.mobile_app_pixel_6_pro
+          data:
+            message: clear_notification
+            data:
+              tag: purifier-filters-reminder
