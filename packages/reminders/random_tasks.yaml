@@ -3,7 +3,7 @@ reminders_random_tasks:
     # Picks one pending task from the Google Tasks list and nudges it every hour
     - alias: Random Task Hourly Reminder
       id: random_task_hourly_reminder
-      description: Every hour from 08:00 to 20:00, remind about one random pending task from the My Tasks list; Completed or Snooze dismisses the alert.
+      description: Every hour from 08:00 to 20:00, remind about one random pending task from the My Tasks list; Completed marks it done, Snooze dismisses the alert.
       trigger:
         - platform: time_pattern
           hours: '*'
@@ -38,14 +38,14 @@ reminders_random_tasks:
                     data:
                       tag: '{{ notification_tag }}'
                       actions:
-                        - action: RANDOM_TASK_DONE
+                        - action: 'RANDOM_TASK_DONE::{{ chosen_item.uid }}'
                           title: Completed
                         - action: RANDOM_TASK_SNOOZE
                           title: Snooze
                   action: notify.mobile_app_pixel_6_pro
     - id: random_task_notification_action
       alias: Random Task Notification Action
-      description: Clear the hourly random task reminder after Completed or Snooze.
+      description: Clear the hourly random task reminder; Completed also marks the chosen Google Task done.
       trigger:
         - platform: event
           event_type: mobile_app_notification_action
@@ -56,6 +56,18 @@ reminders_random_tasks:
           event_data:
             action: RANDOM_TASK_SNOOZE
       action:
+        - choose:
+            - conditions:
+                - condition: template
+                  value_template: >-
+                    {{ trigger.event.data.action is match('RANDOM_TASK_DONE::.+') }}
+              sequence:
+                - service: todo.update_item
+                  data:
+                    entity_id: todo.my_tasks
+                    item: "{{ trigger.event.data.action | replace('RANDOM_TASK_DONE::', '') }}"
+                    status: completed
+                  continue_on_error: true
         - action: notify.mobile_app_pixel_6_pro
           data:
             message: clear_notification
