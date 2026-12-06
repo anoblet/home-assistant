@@ -3,6 +3,9 @@ bedroom_presence_detection_input:
     bedroom_presence_detection:
       name: Bedroom Presence Detection
       icon: mdi:motion-sensor
+    bedroom_light_manual:
+      name: Bedroom Light Manual
+      icon: mdi:hand-back-right
   input_datetime:
     bedroom_presence_off_start:
       name: Bedroom Presence Off Start

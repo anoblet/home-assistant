@@ -1,0 +1,39 @@
+bedroom_presence_lights_manual:
+  automation:
+    - action:
+        - data:
+            entity_id: input_boolean.bedroom_light_manual
+          service: input_boolean.turn_on
+      alias: Bedroom - Light - Manual
+      condition:
+        - condition: template
+          value_template: '{{ trigger.to_state.context.user_id != None }}'
+      id: bedroom_light_manual
+      trigger:
+        # Only the physical fixtures: adaptive lighting rewrites the group and
+        # z2m group entities on its own schedule, which would falsely latch the
+        # manual flag and block presence-off indefinitely.
+        - entity_id:
+            - light.bedroom_ceiling
+            - light.bedroom_bureau
+            - light.bedroom_table
+          platform: state
+    - action:
+        - data:
+            entity_id: input_boolean.bedroom_light_manual
+          service: input_boolean.turn_off
+      alias: Bedroom - Light - Manual - Reset
+      id: bedroom_light_manual_reset
+      trigger:
+        # Presence-off gets a chance to run before the flag is released.
+        - entity_id: binary_sensor.bedroom_presence_presence
+          platform: state
+          to: 'off'
+          for:
+            minutes: 30
+        # Reset if manual mode stays on without a user change for 4 hours.
+        - platform: state
+          entity_id: input_boolean.bedroom_light_manual
+          to: 'on'
+          for:
+            hours: 4

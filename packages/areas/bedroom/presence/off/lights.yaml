@@ -15,10 +15,18 @@ bedroom_presence_off_lights:
       - condition: state
         entity_id: input_boolean.bedroom_presence_detection
         state: 'on'
+      - condition: state
+        entity_id: input_boolean.bedroom_light_manual
+        state: 'off'
+      # Debounce the radar without a pending trigger timer: ignore dropouts
+      # shorter than a minute, which are common with a sleeping occupant.
+      - condition: template
+        value_template: >-
+          {{ trigger.from_state.state != 'on'
+             or (trigger.to_state.last_changed - trigger.from_state.last_changed).total_seconds() >= 60 }}
     description: Turn off bedroom lights when presence is no longer detected
     id: bedroom_presence_off_lights
     trigger:
       - entity_id: binary_sensor.bedroom_presence_presence
-        from: 'on'
         platform: state
         to: 'off'
