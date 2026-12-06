@@ -3,17 +3,11 @@ reminders_my_tasks:
     # Reminds about every pending to-do item while the helper is enabled
     - alias: 'My Tasks Reminder'
       id: 'my_tasks_reminder'
-      description: 'Sends repeating reminders for pending tasks from the My Tasks list while the reminder helper is enabled.'
+      description: 'Sends hourly reminders for pending tasks from the My Tasks list during the day schedule.'
       trigger:
         - platform: time_pattern
           minutes: '0'
-        - platform: state
-          entity_id: input_boolean.my_tasks_reminder
-          to: 'on'
       condition:
-        - condition: state
-          entity_id: input_boolean.my_tasks_reminder
-          state: 'on'
         - condition: state
           entity_id: schedule.day
           state: 'on'

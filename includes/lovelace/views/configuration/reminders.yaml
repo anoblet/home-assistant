@@ -9,7 +9,6 @@ sections:
       - type: entities
         entities:
           - entity: input_boolean.brush_teeth_reminder
-          - entity: input_boolean.my_tasks_reminder
   - type: grid
     title: Open Windows
     cards:
