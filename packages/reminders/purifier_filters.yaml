@@ -22,7 +22,9 @@ reminders_purifier_filters:
               tag: purifier-filters-reminder
               actions:
                 - action: PURIFIER_FILTERS_DONE
-                  title: Filters cleaned
+                  title: Completed
+                - action: PURIFIER_FILTERS_SNOOZE
+                  title: Snooze
     - id: purifier_filters_notification_confirmation
       alias: Air Purifier Filters Notification Confirmation
       trigger:
@@ -36,6 +38,20 @@ reminders_purifier_filters:
             entity_id: input_datetime.purifier_filters_last_confirmed
           data:
             datetime: '{{ now().strftime("%Y-%m-%d %H:%M:%S") }}'
+        - action: notify.mobile_app_pixel_6_pro
+          data:
+            message: clear_notification
+            data:
+              tag: purifier-filters-reminder
+    - id: purifier_filters_notification_snooze
+      alias: Air Purifier Filters Notification Snooze
+      description: Skip the rest of today's air purifier filter reminder without recording cleaning.
+      trigger:
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: PURIFIER_FILTERS_SNOOZE
+      action:
         - action: notify.mobile_app_pixel_6_pro
           data:
             message: clear_notification

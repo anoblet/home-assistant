@@ -2,7 +2,7 @@
 
 ## 2026-12-06
 
-- Added monthly air purifier filter cleaning reminders in `packages/reminders/purifier_filters.yaml`, with helper-backed settings in `purifier_filters_input.yaml` surfaced in Configuration → Reminders. The daily phone notification repeats each day at the configured time while cleaning is overdue and stops once "Filters cleaned" is confirmed; confirming records the completion timestamp and clears the tagged notification.
+- Added monthly air purifier filter cleaning reminders in `packages/reminders/purifier_filters.yaml`, with helper-backed settings in `purifier_filters_input.yaml` surfaced in Configuration → Reminders. The daily phone notification repeats each day at the configured time while cleaning is overdue and offers "Completed" and "Snooze": Completed records the completion timestamp and clears the tag, while Snooze only clears the notification so it returns the next day.
 
 ## 2026-11-24
 
