@@ -39,7 +39,7 @@ reminders_random_tasks:
                             chosen_item: '{{ pending_items | random }}'
                         - action: notify.mobile_app_pixel_6_pro
                           data:
-                            title: Task of the hour
+                            title: Task
                             message: '{{ chosen_item.summary }}'
                             data:
                               tag: '{{ notification_tag }}'
