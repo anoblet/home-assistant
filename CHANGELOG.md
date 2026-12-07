@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07
+
+- Added a 10-second transition to the light turn-on in `script.bedroom_morning`, so the bedroom lights fade in instead of snapping on.
+
 ## 2026-12-06
 
 - Fixed the Hisense TV backlight shell command. It passed the host helper through `to_json`, which produced a double-quoted value that `shell_command` strips, so the TV hostname became `192.168.1.223` unquoted and `socket.create_connection` treated it as a DNS name and failed with "Name does not resolve" on every sunset/sunrise run. The host is now normalized with `regex_replace('\s+', '')` and passed bare.
