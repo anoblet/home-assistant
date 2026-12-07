@@ -2,7 +2,7 @@
 
 ## 2026-12-07
 
-- Added a transition to the light turn-on in `script.bedroom_morning`, set to 20 seconds, so the bedroom lights fade in instead of snapping on.
+- Added a transition to the light turn-on in `script.bedroom_morning`, set to 30 seconds, so the bedroom lights fade in instead of snapping on.
 
 ## 2026-12-06
 
