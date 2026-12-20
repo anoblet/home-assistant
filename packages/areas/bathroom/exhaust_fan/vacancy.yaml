@@ -46,6 +46,9 @@ area_bathroom_exhaust_fan_vacancy:
                and (required + optional) | rejectattr('state', 'eq', 'off') | list | count == 0
                and (required + optional) | rejectattr('last_changed', 'le', cutoff) | list | count == 0 }}
         - condition: state
+          entity_id: binary_sensor.bathroom_door_contact
+          state: 'on'
+        - condition: state
           entity_id: switch.bathroom_exhaust_fan
           state: 'off'
       actions:

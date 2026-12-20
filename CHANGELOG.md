@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20
+
+- Require the bathroom door to be open before the apartment-vacancy automation starts the exhaust fan.
+
 ## 2026-12-07
 
 - Added a transition to the light turn-on in `script.bedroom_morning`, set to 30 seconds, so the bedroom lights fade in instead of snapping on.
