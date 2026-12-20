@@ -11,6 +11,7 @@ This repository contains a production Home Assistant configuration plus a local 
 ## Repository Map
 
 - `packages/`: Home Assistant packages grouped by area/domain/feature (for example `packages/areas/bedroom/`).
+  - HTTP settings live in Settings > System > Network; OpenWrt (LuCI) uses its imported configuration entry. Do not duplicate these settings in YAML.
   - Kitchen occupancy and lighting use the LD2410C radar. The `kitchen_motion` switch controls lighting separately from radar detection and remains part of the apartment motion controls.
   - Storage-room printer packages under `packages/areas/storage_room/printer/` control the Bambu X1C. Printer Two (OctoPrint/Ender), its dashboard and voice controls were retired on 2026-12-20.
 - `esphome/`: ESPHome firmware for room and device controllers.

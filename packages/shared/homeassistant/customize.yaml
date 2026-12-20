@@ -1,6 +1,16 @@
 shared_homeassistant_customize:
   homeassistant:
     customize:
+      device_tracker.living_room_tablet:
+        friendly_name: KFONWI
+      device_tracker.living_room_tablet_2:
+        friendly_name: Living Room Tablet
+      device_tracker.bedroom_tablet:
+        friendly_name: Bedroom Tablet
+      light.kitchen_floor_lamp:
+        friendly_name: Kitchen Floor Lamp
+      update.kitchen_floor_lamp:
+        friendly_name: Kitchen Floor Lamp
       binary_sensor.bathroom_door_contact:
         friendly_name: Bathroom Door
       binary_sensor.bathroom_motion_occupancy:
