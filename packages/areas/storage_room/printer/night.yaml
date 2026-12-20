@@ -1,7 +1,7 @@
 storage_room_printer_night:
   automation:
     action:
-      - service: input_select.select_option
+      - service: select.select_option
         data:
           option: silent
         target:

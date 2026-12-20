@@ -3,4 +3,9 @@ shared_intent_script_vacuum_battery:
     VacuumBattery:
       speech:
         text: >
-          The vacuum battery level is: {{ state_attr("vacuum.valetudo_vacuum", "battery_level") }}%.
+          {% set battery = states("sensor.valetudo_vacuum_battery_level") %}
+          {% if is_number(battery) %}
+            The vacuum battery level is {{ battery }}%.
+          {% else %}
+            The vacuum battery level is unavailable.
+          {% endif %}

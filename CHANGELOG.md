@@ -3,6 +3,7 @@
 ## 2026-12-20
 
 - Require the bathroom door to be open before the apartment-vacancy automation starts the exhaust fan.
+- Fix the Printer Night action domain, the bedroom input to Apartment Temperature, and the vacuum battery reading in Assist and its legacy compatibility sensor.
 
 ## 2026-12-07
 
