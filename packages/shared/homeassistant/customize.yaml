@@ -5,14 +5,14 @@ shared_homeassistant_customize:
         friendly_name: Bathroom Door
       binary_sensor.bathroom_motion_occupancy:
         friendly_name: Bathroom Motion Occupancy
-      binary_sensor.hallway_motion_occupancy:
-        friendly_name: Hallway Motion Occupancy
-      binary_sensor.kitchen_motion_occupancy:
-        friendly_name: Kitchen Motion Occupancy
-      binary_sensor.living_room_motion_occupancy:
-        friendly_name: Living Room Motion Occupancy
-      binary_sensor.living_room_motion_power:
-        friendly_name: Living Room Motion Power
+      # binary_sensor.hallway_motion_occupancy:
+      #   friendly_name: Hallway Motion Occupancy
+      # binary_sensor.kitchen_motion_occupancy:
+      #   friendly_name: Kitchen Motion Occupancy
+      # binary_sensor.living_room_motion_occupancy:
+      #   friendly_name: Living Room Motion Occupancy
+      # binary_sensor.living_room_motion_power:
+      #   friendly_name: Living Room Motion Power
       binary_sensor.storage_room_motion_occupancy:
         friendly_name: Storage Room Motion Occupancy
       fan.living_room_air_purifier:
@@ -51,44 +51,44 @@ shared_homeassistant_customize:
         friendly_name: Living Room Ceiling Two
       light.living_room_floor_lamp:
         friendly_name: Living Room Floor Lamp
-      sensor.bathroom_contact_temperature:
-        friendly_name: Bathroom Contact Temperature
+      # sensor.bathroom_contact_temperature:
+      #   friendly_name: Bathroom Contact Temperature
       sensor.bathroom_motion_illuminance:
         friendly_name: Bathroom Motion Illuminance
-      sensor.bathroom_motion_power:
-        friendly_name: Bathroom Motion Power
-      sensor.bedroom_climate_humidity:
-        friendly_name: Bedroom Climate Humidity
-      sensor.bedroom_climate_pressure:
-        friendly_name: Bedroom Climate Pressure
-      sensor.bedroom_climate_temperature:
-        friendly_name: Bedroom Climate Temperature
-      sensor.hallway_motion_illuminance:
-        friendly_name: Hallway Motion Illuminance
-      sensor.hallway_motion_power:
-        friendly_name: Hallway Motion Power
-      sensor.kitchen_climate_humidity:
-        friendly_name: Kitchen Humidity
-      sensor.kitchen_climate_pressure:
-        friendly_name: Kitchen Pressure
-      sensor.kitchen_climate_temperature:
-        friendly_name: Kitchen Temperature
-      sensor.kitchen_motion_illuminance:
-        friendly_name: Kitchen Motion Illuminance
-      sensor.kitchen_motion_power:
-        friendly_name: Kitchen Motion Power
-      sensor.living_room_motion_illuminance:
-        friendly_name: Living Room Motion Illuminance
-      sensor.living_room_motion_power:
-        friendly_name: Living Room Motion Power
-      sensor.nodemcu_277da0_humidity:
-        friendly_name: Humidity
-      sensor.nodemcu_277da0_temperature:
-        friendly_name: Temperature
+      # sensor.bathroom_motion_power:
+      #   friendly_name: Bathroom Motion Power
+      # sensor.bedroom_climate_humidity:
+      #   friendly_name: Bedroom Climate Humidity
+      # sensor.bedroom_climate_pressure:
+      #   friendly_name: Bedroom Climate Pressure
+      # sensor.bedroom_climate_temperature:
+      #   friendly_name: Bedroom Climate Temperature
+      # sensor.hallway_motion_illuminance:
+      #   friendly_name: Hallway Motion Illuminance
+      # sensor.hallway_motion_power:
+      #   friendly_name: Hallway Motion Power
+      # sensor.kitchen_climate_humidity:
+      #   friendly_name: Kitchen Humidity
+      # sensor.kitchen_climate_pressure:
+      #   friendly_name: Kitchen Pressure
+      # sensor.kitchen_climate_temperature:
+      #   friendly_name: Kitchen Temperature
+      # sensor.kitchen_motion_illuminance:
+      #   friendly_name: Kitchen Motion Illuminance
+      # sensor.kitchen_motion_power:
+      #   friendly_name: Kitchen Motion Power
+      # sensor.living_room_motion_illuminance:
+      #   friendly_name: Living Room Motion Illuminance
+      # sensor.living_room_motion_power:
+      #   friendly_name: Living Room Motion Power
+      # sensor.nodemcu_277da0_humidity:
+      #   friendly_name: Humidity
+      # sensor.nodemcu_277da0_temperature:
+      #   friendly_name: Temperature
       sensor.storage_room_motion_illuminance:
         friendly_name: Storage Room Motion Illuminance
-      sensor.storage_room_motion_power:
-        friendly_name: Storage Room Motion Power
+      # sensor.storage_room_motion_power:
+      #   friendly_name: Storage Room Motion Power
       switch.adaptive_lighting_adapt_brightness_bathroom:
         friendly_name: Bathroom Adaptive Lighting Brightness
       switch.adaptive_lighting_adapt_brightness_bedroom:
@@ -122,13 +122,13 @@ shared_homeassistant_customize:
       switch.bedroom_air_conditioner_virtual:
         assumed_state: false
         icon: mdi:air-conditioner
-      switch.bedroom_air_purifier:
-        assumed_state: false
-        icon: mdi:air-purifier
-      switch.bedroom_heater:
-        assumed_state: false
-        friendly_name: Bedroom Heater
-        icon: mdi:fire
-      switch.bedroom_humidifier:
-        assumed_state: false
-        icon: mdi:air-humidifier
+      # switch.bedroom_air_purifier:
+      #   assumed_state: false
+      #   icon: mdi:air-purifier
+      # switch.bedroom_heater:
+      #   assumed_state: false
+      #   friendly_name: Bedroom Heater
+      #   icon: mdi:fire
+      # switch.bedroom_humidifier:
+      #   assumed_state: false
+      #   icon: mdi:air-humidifier

@@ -1,16 +1,14 @@
 kitchen_presence_mode_reset:
   automation:
     - action:
-        action: select.select_option
+        action: switch.turn_off
         target:
-          entity_id: select.kitchen_ld2410c_mode
-        data:
-          option: Normal
+          entity_id: switch.kitchen_ld2410c_radar_engineering_mode
       alias: Kitchen - Presence - Engineering Mode - Reset
       description: Turn off engineering mode after it has been on for an hour
       id: kitchen_ld2410c_mode_reset
       trigger:
-        - entity_id: switch.kitchen_ld2410c_mode
+        - entity_id: switch.kitchen_ld2410c_radar_engineering_mode
           for: '01:00:00'
           platform: state
           to: 'on'

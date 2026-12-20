@@ -114,4 +114,4 @@ bedroom_presence_calibrate_move_max:
             entity_id: number.bedroom_presence_g13_move_threshold
         - action: button.press
           target:
-            entity_id: button.bedroom_presence_restart
+            entity_id: button.bedroom_presence_restart_sensor

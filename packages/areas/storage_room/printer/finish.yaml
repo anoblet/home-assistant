@@ -3,15 +3,6 @@ storage_room_printer_finish:
     action:
       - if:
           - condition: template
-            value_template: "{{ has_value('fan.storage_room_air_purifier') }}"
-        then:
-          - action: fan.set_preset_mode
-            data:
-              preset_mode: auto
-            target:
-              entity_id: fan.storage_room_air_purifier
-      - if:
-          - condition: template
             value_template: "{{ has_value('fan.x1c_00m00a2c0619044_chamber_fan') }}"
         then:
           - action: fan.turn_on

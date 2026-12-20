@@ -9,4 +9,8 @@ shared_climate_temperature_comfortable:
       trigger:
         - for: '00:01:00'
           platform: template
-          value_template: "{{ states('sensor.openweathermap_temperature') | int(0) < 70 }}"
+          value_template: >-
+            {% set temperature = state_attr('weather.home', 'temperature') %}
+            {{ has_value('weather.home') and is_number(temperature)
+               and state_attr('weather.home', 'temperature_unit') == '°F'
+               and temperature | float(100) < 70 }}

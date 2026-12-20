@@ -16,7 +16,7 @@ living_room_presence_on_thermostat:
         state: 'off'
     id: living_room_presence_on_thermostat
     trigger:
-      - entity_id: binary_sensor.living_room_presence_presence
+      - entity_id: binary_sensor.living_room_ld2410c_presence
         from: 'off'
         for:
           minutes: 1

@@ -3,7 +3,7 @@ storage_room_light_manual:
     action:
       - delay: 5
       - condition: state
-        entity_id: light.storage_room_light_group_zigbee
+        entity_id: light.storage_room_ceiling
         state: 'on'
       - data:
           entity_id: input_boolean.storage_room_light_manual
@@ -15,5 +15,5 @@ storage_room_light_manual:
     id: storage_room_light_manual
     trigger:
       - entity_id:
-          - light.storage_room_light_group_zigbee
+          - light.storage_room_ceiling
         platform: state

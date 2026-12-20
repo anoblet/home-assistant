@@ -8,6 +8,8 @@ living_room_remote_on_press:
       alias: Living Room - Remote - On - Press
       id: living_room_remote_on_press
       trigger:
-        - entity_id: sensor.living_room_remote_action
-          platform: state
-          to: on_press
+        - platform: device
+          domain: mqtt
+          device_id: 243a9b0f9fb2235e0a25efb072c0b017
+          type: action
+          subtype: on_press

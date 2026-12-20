@@ -10,7 +10,7 @@ bedroom_presence_mode_reset:
       description: Turn off engineering mode after it has been on for an hour
       id: bedroom_presence_mode_reset
       trigger:
-        - entity_id: switch.bedroom_presence_mode
+        - entity_id: select.bedroom_presence_mode
           for: '01:00:00'
           platform: state
-          to: 'on'
+          to: Engineering

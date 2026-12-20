@@ -5,7 +5,6 @@ storage_room_motion_detected:
         target:
           entity_id:
             - light.storage_room_lights
-            - light.storage_room_printer
     alias: Storage Room - Motion - Detected
     id: 'storage_room_motion_detected'
     trigger:

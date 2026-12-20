@@ -7,14 +7,12 @@ kitchen_presence_calibrate_still_mean:
             round: 1
         - action: button.press
           target:
-            entity_id: button.kitchen_ld2410c_restart
+            entity_id: button.kitchen_ld2410c_restart_radar
         - delay:
             minutes: 1
-        - action: select.select_option
-          data:
-            option: Engineering
+        - action: switch.turn_on
           target:
-            entity_id: select.kitchen_ld2410c_mode
+            entity_id: switch.kitchen_ld2410c_radar_engineering_mode
         - delay:
             minutes: 5
         - service: number.set_value
@@ -82,4 +80,4 @@ kitchen_presence_calibrate_still_mean:
             entity_id: number.kitchen_ld2410c_g8_still_threshold
         - action: button.press
           target:
-            entity_id: button.kitchen_ld2410c_restart
+            entity_id: button.kitchen_ld2410c_restart_radar
