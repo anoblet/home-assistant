@@ -1,9 +1,0 @@
-cards:
-  - !include ../../../components/cards/printers/octoprint_panel.yaml
-icon: mdi:printer-3d-nozzle
-title: Storage Room - Printer Two
-type: custom:default-view
-path: storage-room-printer-two
-visible:
-  - user: e19a51e0a67944d782371b93c2a2c2e7
-  - user: 06072035e79742f3a21c5127612d5385
