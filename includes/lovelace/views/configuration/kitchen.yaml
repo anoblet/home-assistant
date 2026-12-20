@@ -25,7 +25,5 @@ sections:
         entities:
           - entity: input_boolean.kitchen_light_manual
           - entity: input_boolean.kitchen_motion
-          - entity: input_number.kitchen_motion_cooldown
-          - entity: input_number.kitchen_illuminance_minimum
           - entity: input_number.kitchen_light_transition_on
           - entity: input_number.kitchen_light_transition_off

@@ -29,7 +29,7 @@ cards:
           - type: entities
             title: Kitchen
             entities:
-              - entity: binary_sensor.kitchen_motion_occupancy_group
+              - entity: binary_sensor.kitchen_ld2410c_presence
                 name: Kitchen
                 secondary_info: last-changed
 icon: mdi:motion-sensor

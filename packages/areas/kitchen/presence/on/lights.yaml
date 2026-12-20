@@ -6,11 +6,14 @@ kitchen_presence_on_lights:
           entity_id:
             - light.kitchen_light_group_zigbee
         data:
-          transition: 1
+          transition: "{{ states('input_number.kitchen_light_transition_on') | int(1) }}"
     alias: Kitchen - Presence - On - Lights
     description: Turn on kitchen lights when presence is detected
     id: kitchen_ld2410c_on_lights
     condition:
+      - condition: state
+        entity_id: input_boolean.kitchen_motion
+        state: 'on'
       - condition: state
         entity_id: input_boolean.kitchen_ld2410c
         state: 'on'

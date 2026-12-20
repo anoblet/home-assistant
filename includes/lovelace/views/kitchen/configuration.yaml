@@ -16,11 +16,7 @@ sections:
       - type: entities
         entities:
           - entity: input_boolean.kitchen_motion
-            name: Motion Lighting
-          - entity: input_number.kitchen_motion_cooldown
-            name: Motion Cooldown
-          - entity: input_number.kitchen_illuminance_minimum
-            name: Illuminance Minimum
+            name: Presence Lighting
           - entity: input_number.kitchen_light_transition_on
             name: Light Transition On
           - entity: input_number.kitchen_light_transition_off

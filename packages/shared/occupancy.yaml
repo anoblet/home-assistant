@@ -5,10 +5,10 @@ shared_occupancy:
       entities:
         - binary_sensor.bathroom_motion_occupancy
         - binary_sensor.hallway_motion_occupancy_group
-        - binary_sensor.kitchen_motion_occupancy_group
+        - binary_sensor.kitchen_ld2410c_presence
         - binary_sensor.storage_room_motion_occupancy
     - platform: group
       name: Occupancy - Common
       entities:
-        - binary_sensor.kitchen_motion_occupancy_group
+        - binary_sensor.kitchen_ld2410c_presence
         - binary_sensor.hallway_motion_occupancy_group
