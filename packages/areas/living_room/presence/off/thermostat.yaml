@@ -15,6 +15,6 @@ living_room_presence_off_thermostat:
     triggers:
       - entity_id: binary_sensor.living_room_presence_presence
         for:
-          minutes: 5
+          minutes: 10
         trigger: state
         to: 'off'
