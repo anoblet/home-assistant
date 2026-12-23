@@ -11,13 +11,10 @@ living_room_presence_off_thermostat:
       - condition: state
         entity_id: input_boolean.living_room_presence_detection
         state: 'on'
-      - condition: state
-        entity_id: input_boolean.living_room_thermostat_manual
-        state: 'off'
     id: living_room_presence_off_thermostat
     triggers:
       - entity_id: binary_sensor.living_room_presence_presence
         for:
-          seconds: 15
+          minutes: 5
         trigger: state
         to: 'off'

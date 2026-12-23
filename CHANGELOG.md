@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23
+
+- Remove the living-room thermostat presence override and shut off heating and cooling after five continuous minutes of living-room vacancy.
+
 ## 2026-12-20
 
 - Require the bathroom door to be open before the apartment-vacancy automation starts the exhaust fan.

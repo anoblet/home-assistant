@@ -1,7 +1,4 @@
 living_room_thermostat_input:
-  input_boolean:
-    living_room_thermostat_manual:
-      name: Living Room Thermostat Manual
   input_number:
     living_room_thermostat_cool_default:
       name: Living Room Thermostat Cool Default
