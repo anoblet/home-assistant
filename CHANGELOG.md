@@ -5,6 +5,7 @@
 - Remove the living-room thermostat presence override and shut off heating and cooling after five continuous minutes of living-room vacancy.
 - Increase the living-room thermostat vacancy hold from five to ten minutes.
 - Turn on the living-room thermostats immediately when the room occupancy sensor detects presence.
+- Remove the bedroom thermostat presence override without changing its occupancy timing or shutoff window.
 
 ## 2026-12-20
 

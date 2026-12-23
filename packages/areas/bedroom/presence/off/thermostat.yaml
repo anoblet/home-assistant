@@ -14,9 +14,6 @@ bedroom_presence_off_thermostat:
       - condition: state
         entity_id: input_boolean.bedroom_presence_detection
         state: 'on'
-      - condition: state
-        entity_id: input_boolean.bedroom_thermostat_manual
-        state: 'off'
     id: bedroom_presence_off_thermostat
     trigger:
       - entity_id: binary_sensor.bedroom_presence_presence
