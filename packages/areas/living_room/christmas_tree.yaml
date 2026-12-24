@@ -1,18 +1,18 @@
 living_room_christmas_tree:
   automation:
     - action:
-        - service: switch.turn_off
+        - service: light.turn_off
           target:
-            entity_id: switch.living_room_christmas_tree
+            entity_id: light.storage_room_printer
       alias: Living Room - Christmas Tree - Off
       id: living_room_christmas_tree_off
       trigger:
-        - platform: time
-          at: '00:00:00'
+        - platform: sun
+          event: sunrise
     - action:
-        - service: switch.turn_on
+        - service: light.turn_on
           target:
-            entity_id: switch.living_room_christmas_tree
+            entity_id: light.storage_room_printer
       alias: Living Room - Christmas Tree - Sunset
       id: living_room_christmas_tree_sunset
       trigger:

@@ -1,5 +1,7 @@
 # Home Assistant Packages Automation Documentation
 
+The living-room Christmas tree uses the WLED light `light.storage_room_printer` (retained entity ID). It turns on at sunset and off at sunrise.
+
 Living-room heating resets to its configured default after one continuous hour of vacancy.
 
 The bedroom morning script requests a 60-second transition when turning on the bedroom light group. Its blinds and adaptive-lighting steps are unchanged.

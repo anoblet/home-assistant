@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Use the living-room WLED tree light at sunset and switch it off at sunrise instead of midnight.
 - Shorten living-room heating and cooling shutoff to five continuous minutes of vacancy.
 - Reset the living-room heating target only after one continuous hour of vacancy, not hourly.
 
