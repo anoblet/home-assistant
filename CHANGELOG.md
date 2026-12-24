@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24
+
+- Extend the bedroom morning light fade from 30 to 60 seconds.
+
 ## 2026-12-23
 
 - Remove the living-room thermostat presence override and shut off heating and cooling after five continuous minutes of living-room vacancy.
