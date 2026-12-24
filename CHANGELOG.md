@@ -2,6 +2,8 @@
 
 ## 2026-12-24
 
+- Reset the living-room heating target only after one continuous hour of vacancy, not hourly.
+
 - Extend the bedroom morning light fade from 30 to 60 seconds.
 
 ## 2026-12-23

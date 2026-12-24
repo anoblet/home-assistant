@@ -3,16 +3,11 @@ living_room_thermostat_heat_default:
     - alias: 'Living Room - Thermostat - Heat - Default Reset'
       id: living_room_thermostat_heat_default_reset
       trigger:
-        - platform: time_pattern
-          hours: '*'
-          minutes: '0'
-          seconds: '0'
-        # Trigger when bedroom presence is off for 15 minutes
         - platform: state
           entity_id: binary_sensor.living_room_ld2410c_presence
           to: 'off'
           for:
-            minutes: 15
+            hours: 1
       action:
         - condition: template
           value_template: >-

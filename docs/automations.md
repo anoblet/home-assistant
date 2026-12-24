@@ -1,5 +1,7 @@
 # Home Assistant Packages Automation Documentation
 
+Living-room heating resets to its configured default after one continuous hour of vacancy. The separate 10-minute shutoff is unchanged.
+
 The bedroom morning script requests a 60-second transition when turning on the bedroom light group. Its blinds and adaptive-lighting steps are unchanged.
 
 Bedroom thermostat presence control turns both thermostats on immediately when bedroom occupancy goes from off to on. It turns them off after ten continuous minutes of vacancy during the existing bedroom presence-off window. Both rules still require bedroom presence detection to be enabled. Manual thermostat controls remain available, but using them does not suspend presence rules.
