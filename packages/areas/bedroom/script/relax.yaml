@@ -10,17 +10,27 @@ bedroom_script_relax:
     bedroom_relax:
       alias: Bedroom - Relax
       sequence:
+        # Guard every overlapping bedroom group, not just the Zigbee target.
+        - action: adaptive_lighting.set_manual_control
+          data:
+            entity_id: switch.adaptive_lighting_bedroom
+            manual_control: true
         - action: light.turn_on
           data:
             color_temp_kelvin: 2000
             brightness_pct: 5
             transition: 10
           target:
-            entity_id: light.bedroom_light_group_zigbee
+            entity_id: light.bedroom_lamp_group_zigbee
         - delay:
             seconds: 10
-        - service: light.turn_off
+        - action: light.turn_off
           data:
             transition: 10
           target:
             entity_id: light.bedroom_ceiling
+        # Reassert after light state changes. Morning releases manual control.
+        - action: adaptive_lighting.set_manual_control
+          data:
+            entity_id: switch.adaptive_lighting_bedroom
+            manual_control: true
