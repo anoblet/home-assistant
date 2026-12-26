@@ -12,32 +12,32 @@ cover:
     open_action:
       - stepper.set_target:
           id: $stepper_id
-          target: "0"
+          target: '0'
       - cover.template.publish:
           id: $device_id
-          position: "1"
+          position: '1'
       - globals.set:
           id: current_position
-          value: "0"
+          value: '0'
     close_action:
       - stepper.set_target:
           id: $stepper_id
-          target: !lambda "return -( $step_total / 2 );"
+          target: !lambda 'return -( $step_total / 2 );'
       - cover.template.publish:
           id: $device_id
-          position: "0"
+          position: '0'
       - globals.set:
           id: current_position
-          value: !lambda "return -($step_total / 2);"
+          value: !lambda 'return -($step_total / 2);'
     position_action:
       then:
         - logger.log:
-            format: "Current: %d | Target: %.2f | Steps: %d"
+            format: 'Current: %d | Target: %.2f | Steps: %d'
             args:
               [
-                "id($stepper_id).current_position",
-                "pos",
-                "( $step_total * pos ) - ( $step_total / 2 )",
+                'id($stepper_id).current_position',
+                'pos',
+                '( $step_total * pos ) - ( $step_total / 2 )',
               ]
         - stepper.set_target:
             id: $stepper_id
@@ -45,7 +45,7 @@ cover:
               return ( $step_total * pos ) - ( $step_total / 2 );
         - cover.template.publish:
             id: $device_id
-            position: !lambda "return pos;"
+            position: !lambda 'return pos;'
         - globals.set:
             id: current_position
             value: !lambda |-
@@ -56,7 +56,7 @@ cover:
           target: !lambda return id($stepper_id).current_position;
       - globals.set:
           id: current_position
-          value: !lambda "return id($stepper_id).current_position;"
+          value: !lambda 'return id($stepper_id).current_position;'
     has_position: true
 
 esphome:
@@ -66,14 +66,14 @@ esphome:
     then:
       - stepper.report_position:
           id: $stepper_id
-          position: !lambda "return id(current_position);"
+          position: !lambda 'return id(current_position);'
       - stepper.set_target:
           id: $stepper_id
-          target: !lambda "return id(current_position);"
+          target: !lambda 'return id(current_position);'
       - cover.template.publish:
           id: $device_id
           current_operation: IDLE
-          position: !lambda "return (id($stepper_id).current_position + ( $step_total / 2 )) / $step_total;"
+          position: !lambda 'const int steps = id($stepper_id).current_position; return steps == 0 ? 1.0f : (steps + ($step_total / 2)) / float($step_total);'
 
 esp8266:
   board: nodemcuv2
@@ -81,10 +81,10 @@ esp8266:
 globals:
   - id: open_position
     type: int
-    initial_value: "0"
+    initial_value: '0'
   - id: current_position
     type: int
-    initial_value: "0"
+    initial_value: '0'
     restore_value: true
 
 packages:
@@ -99,23 +99,23 @@ api:
       then:
         - stepper.set_target:
             id: $stepper_id
-            target: !lambda "return target;"
+            target: !lambda 'return target;'
     - service: report_position
       variables:
         position: int
       then:
         - logger.log:
-            format: "Reporting position to %d"
-            args: ["position"]
+            format: 'Reporting position to %d'
+            args: ['position']
         - stepper.report_position:
             id: $stepper_id
-            position: !lambda "return position;"
+            position: !lambda 'return position;'
         - stepper.set_target:
             id: $stepper_id
-            target: !lambda "return position;"
+            target: !lambda 'return position;'
         - globals.set:
             id: current_position
-            value: !lambda "return position;"
+            value: !lambda 'return position;'
 stepper:
   - platform: uln2003
     id: $stepper_id
@@ -126,8 +126,8 @@ stepper:
     max_speed: 250 steps/s
     sleep_when_done: true
 substitutions:
-  cover_name: ""
-  device_id: ""
-  esphome_name: ""
-  step_total: "18500"
-  stepper_id: "my_stepper"
+  cover_name: ''
+  device_id: ''
+  esphome_name: ''
+  step_total: '18500'
+  stepper_id: 'my_stepper'
