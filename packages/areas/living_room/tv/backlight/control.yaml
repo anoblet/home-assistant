@@ -6,29 +6,51 @@ living_room_tv_backlight_control:
       trigger:
         - platform: state
           entity_id: input_number.living_room_tv_backlight
-          id: slider
-        # The Hisense remote can return directly from unavailable after standby.
-        - platform: state
-          entity_id: remote.hismarttv_a4
-          to: 'on'
-          for:
-            seconds: 5
-          id: startup
       condition:
         - condition: state
           entity_id: remote.hismarttv_a4
           state: 'on'
         - condition: template
           value_template: >-
-            {{ is_number(states('input_number.living_room_tv_backlight'))
-               and (trigger.id == 'startup' or
-                    (trigger.from_state is not none and trigger.to_state is not none
-                     and is_number(trigger.from_state.state) and is_number(trigger.to_state.state)
-                     and trigger.from_state.state != trigger.to_state.state)) }}
+            {{ trigger.from_state is not none and trigger.to_state is not none
+               and is_number(trigger.from_state.state) and is_number(trigger.to_state.state)
+               and trigger.from_state.state != trigger.to_state.state }}
       action:
         - action: script.living_room_tv_backlight_set
           data:
-            level: "{{ states('input_number.living_room_tv_backlight') | int }}"
+            level: '{{ trigger.to_state.state | int }}'
+    - id: living_room_tv_backlight_startup
+      alias: Living Room TV - Backlight - Startup
+      trigger:
+        - platform: state
+          entity_id: remote.hismarttv_a4
+          to: 'on'
+          for:
+            seconds: 5
+      variables:
+        preset: >-
+          {{ {'above_horizon': 'input_number.living_room_tv_backlight_sunrise',
+              'below_horizon': 'input_number.living_room_tv_backlight_sunset'}.get(states('sun.sun'), '') }}
+      condition:
+        - condition: template
+          value_template: >-
+            {{ preset != '' and is_number(states(preset))
+               and is_number(states('input_number.living_room_tv_backlight')) }}
+      action:
+        # Changed values flow through the slider automation. Equal values need an explicit send.
+        - if:
+            - condition: template
+              value_template: "{{ states(preset) | float == states('input_number.living_room_tv_backlight') | float }}"
+          then:
+            - action: script.living_room_tv_backlight_set
+              data:
+                level: '{{ states(preset) | int }}'
+          else:
+            - action: input_number.set_value
+              target:
+                entity_id: input_number.living_room_tv_backlight
+              data:
+                value: '{{ states(preset) | int }}'
   template:
     - light:
         - name: Living Room TV Backlight

@@ -2,7 +2,7 @@
 
 ## 2026-12-26
 
-- Apply the saved Hisense backlight five seconds after TV power-on, including wake from standby.
+- Apply the current sunrise or sunset preset five seconds after Hisense power-on, overriding any previous manual level.
 - Apply the same bedroom thermostat presence timing day and night while retaining separate heating defaults.
 
 ## 2026-12-25
