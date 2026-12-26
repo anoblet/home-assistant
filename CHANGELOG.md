@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- Shorten bedroom thermostat shutoff to five minutes of vacancy within the existing daily window.
 - Require one continuous minute of room presence before starting bedroom or living-room thermostats, including the common-area path.
 
 ## 2026-12-24

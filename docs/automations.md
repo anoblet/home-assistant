@@ -6,7 +6,7 @@ Living-room heating resets to its configured default after one continuous hour o
 
 The bedroom morning script requests a 60-second transition when turning on the bedroom light group. Its blinds and adaptive-lighting steps are unchanged.
 
-Bedroom thermostat presence control turns both thermostats on after one continuous minute of bedroom presence. It turns them off after ten continuous minutes of vacancy during the existing bedroom presence-off window. Both rules still require bedroom presence detection to be enabled. Manual thermostat controls remain available, but using them does not suspend presence rules.
+Bedroom thermostat presence control turns both thermostats on after one continuous minute of bedroom presence. It turns them off after five continuous minutes of vacancy during the existing bedroom presence-off window. Both rules still require bedroom presence detection to be enabled. Manual thermostat controls remain available, but using them does not suspend presence rules.
 
 Living-room thermostat presence control lives in `packages/areas/living_room/presence/`. With living-room presence detection enabled, both thermostats turn on after one continuous minute of living-room presence and turn off after five continuous minutes of no occupancy from that same sensor. The common-area start rule also requires a full minute of living-room presence. Neither uses a manual override. Reloading automations or restarting Home Assistant clears a pending hold.
 
