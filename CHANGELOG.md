@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25
+
+- Require one continuous minute of room presence before starting bedroom or living-room thermostats, including the common-area path.
+
 ## 2026-12-24
 
 - Use the living-room WLED tree light at sunset and switch it off at sunrise instead of midnight.

@@ -10,6 +10,11 @@ shared_presence_on_thermostat:
     id: common_presence_on_thermostat
     condition:
       - condition: state
+        entity_id: binary_sensor.living_room_ld2410c_presence
+        state: 'on'
+        for:
+          minutes: 1
+      - condition: state
         entity_id: input_boolean.common_presence_detection
         state: 'on'
     trigger:
