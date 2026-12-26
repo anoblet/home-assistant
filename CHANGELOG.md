@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26
+
+- Apply the same bedroom thermostat presence timing day and night while retaining separate heating defaults.
+
 ## 2026-12-25
 
 - Shorten bedroom thermostat shutoff to five minutes of vacancy within the existing daily window.
