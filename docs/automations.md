@@ -1,6 +1,6 @@
 # Home Assistant Packages Automation Documentation
 
-The living-room Christmas tree uses the WLED light `light.storage_room_printer` (retained entity ID). It turns on at sunset and off at sunrise.
+The living-room Christmas tree uses the WLED light `light.storage_room_printer` (retained entity ID). It turns on at sunset and off at sunrise. It is exposed to Google Assistant as the WLED light; Google Home requires a Home Assistant Core restart after exposure changes, then a metadata sync for the linked account.
 
 Living-room heating resets to its configured default after one continuous hour of vacancy.
 

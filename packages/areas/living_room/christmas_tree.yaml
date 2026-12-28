@@ -20,5 +20,5 @@ living_room_christmas_tree:
           platform: sun
   google_assistant:
     entity_config:
-      switch.living_room_christmas_tree:
+      light.storage_room_printer:
         expose: true

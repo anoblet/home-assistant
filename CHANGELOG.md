@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28
+
+- Expose the WLED Christmas tree light to Google Assistant instead of the removed switch.
+
 ## 2026-12-26
 
 - Apply the current sunrise or sunset preset five seconds after Hisense power-on, overriding any previous manual level.
